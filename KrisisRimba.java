@@ -10,17 +10,10 @@ import java.util.Random;
 import javax.imageio.ImageIO;
 import javax.sound.sampled.*;
 
-/**
- * Basic Programming Project (ALP) - "Krisis Rimba" (Pro Edition: Multi-Level & Save/Load)
- * Anggota Tim:
- * 1. Michell Alaxis Budiman - 1076012610041
- * 2. Imanuel Brilliant Chandra - 1076012610054
- */
+
 public class KrisisRimba extends JFrame {
 
-    // =========================================================================
-    // 1. VARIABLE (Tipe Primitif, Konstanta, dan Objek)
-    // =========================================================================
+    // Inisialisasikan variabel awal 
     private int nilaiAlam = 100;
     private int danaKas = 50;
     private int tahunBerjalan = 1;
@@ -32,11 +25,10 @@ public class KrisisRimba extends JFrame {
     private boolean isMuted = false;
     private String namaManajer = "Rimbawan";
     private final String SAVE_FILE_PATH = "savegame_krisisrimba.txt";
-
-    // =========================================================================
+ 
     // 5. ARRAY (Array 1D, Array 2D untuk Histori Statistik, & ArrayList)
-    // =========================================================================
     // Array 2D: Baris = Tahun (0..11), Kolom 0 = Nilai Alam, Kolom 1 = Dana Kas
+
     private int[][] riwayatTahunan = new int[MAX_TAHUN][2];
     private String[] namaWilayahLevel = {
             "Hutan Lindung Desa",
@@ -89,9 +81,7 @@ public class KrisisRimba extends JFrame {
         mulaiTimer();
     }
 
-    // =========================================================================
     // 2. STRING FUNCTION, FILE I/O, & ERROR HANDLING (Save/Load & Input)
-    // =========================================================================
     private void cekSaveAwalAtauInputNama() {
         File saveFile = new File(SAVE_FILE_PATH);
         if (saveFile.exists()) {
