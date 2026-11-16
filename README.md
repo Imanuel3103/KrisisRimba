@@ -4,8 +4,10 @@
 Simulasi Dilema Ekologi vs Ekonomi bertema **UN SDG 15 (*Life on Land*)**
 
 ## Anggota Kelompok
-> Michell Alaxis Budiman - 1076012610041
-> Imanuel Brilliant Chandra - 1076012610054
+| Nama | NIM |
+| :--- | :--- |
+| Michell Alaxis Budiman | 1076012610041 |
+| Imanuel Brilliant Chandra | 1076012610054 |
 
 ---
 
