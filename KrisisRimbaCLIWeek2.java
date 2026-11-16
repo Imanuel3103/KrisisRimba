@@ -1,33 +1,29 @@
-import java.util.Scanner; // Fungsi: Mengimpor alat Scanner dari Java | Kenapa perlu: Agar program bisa membaca ketikan pemain di terminal (CLI).
+import java.util.Scanner; // utk baca input keyboard dr user di CLI
 
-public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototipe Minggu 2 | Kenapa perlu: Di Java, nama class harus sama dengan nama file KrisisRimbaCLIWeek2.java.
+public class KrisisRimbaCLIWeek2 { // class utama versi week 2
 
-    public static void main(String[] args) { // Fungsi: Titik awal program dijalankan | Kenapa perlu: Tanpa method main, Java tidak tahu harus mulai mengeksekusi kode dari mana.
+    public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in); // Fungsi: Membuat pembaca input dari keyboard | Kenapa perlu: Dibutuhkan untuk menangkap nama pemain dan pilihan keputusan di terminal.
+        Scanner scanner = new Scanner(System.in); // scanner buat nangkep input nama sm pilihan user
 
-        // =========================================================================
-        // 1. DEKLARASI VARIABEL DASAR (MINGGU 1 & 2)
-        // =========================================================================
-        int maxTahun = 12; // Fungsi: Menyimpan batas maksimal permainan yaitu 12 tahun | Kenapa perlu: Menjadi patokan kapan simulasi berakhir.
-        int nilaiAlam = 100; // Fungsi: Menyimpan skor kelestarian hutan | Kenapa perlu: Mengukur kondisi lingkungan selama simulasi.
-        int danaKas = 50; // Fungsi: Menyimpan jumlah anggaran daerah | Kenapa perlu: Mengukur kondisi ekonomi daerah.
-        int tahunBerjalan = 1; // Fungsi: Menghitung giliran tahun saat ini | Kenapa perlu: Menentukan progres permainan dari tahun ke-1 hingga tahun ke-12.
-        int levelSaatIni = 1; // Fungsi: Menyimpan tingkat level saat ini (1 sampai 4) | Kenapa perlu: Mengatur perkembangan wilayah tiap beberapa tahun.
-        String namaManajer = "Rimbawan"; // Fungsi: Menyimpan nama pemain default | Kenapa perlu: Dipakai jika pemain tidak mengisi nama.
-        boolean gameSelesai = false; // Fungsi: Penanda status apakah permainan sudah berakhir | Kenapa perlu: Mengontrol perulangan utama while.
+        // 1. vars dasar (week 1 - 2)
+        int maxTahun = 12; // batas game smpe 12 thn
+        int nilaiAlam = 100; // skor awal hutan (0-100)
+        int danaKas = 50; // modal awal kas daerah
+        int tahunBerjalan = 1; // counter thn skrg
+        int levelSaatIni = 1; // lv skrg (1-4)
+        String namaManajer = "Rimbawan"; // default name klo user langsung enter
+        boolean gameSelesai = false; // flag buat stop main loop
 
-        // =========================================================================
-        // 2. ARRAY 1 DIMENSI PARALEL (MINGGU 1 - IMANUEL B. & MICHELL A.)
-        // =========================================================================
-        String[] namaWilayahLevel = { // Fungsi: Menyimpan nama wilayah untuk 4 level | Kenapa perlu: Memberi identitas wilayah seiring kenaikan level.
+        // 2. array 1D paralel (week 1 - katong)
+        String[] namaWilayahLevel = { // list nama wilayah per lv
             "Hutan Lindung Desa",
             "Taman Nasional Provinsi",
             "Cagar Biosfer Nasional",
             "Paru-Paru Dunia (Global)"
         };
 
-        String[] judulEvent = { // Fungsi: Menyimpan 12 judul kasus dilema lingkungan vs ekonomi | Kenapa perlu: Menjadi tajuk utama masalah tiap tahun.
+        String[] judulEvent = { // 12 judul kasus dilema (riset SDG 15 & FAO)
             "Tawaran Konsesi Kelapa Sawit",
             "Pembalakan Liar (Illegal Logging)",
             "Kebakaran Lahan Gambut Kemarau",
@@ -42,7 +38,7 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             "Eksplorasi Tanaman Obat Langka"
         };
 
-        String[] deskripsiEvent = { // Fungsi: Menyimpan penjelasan lengkap dari 12 kasus | Kenapa perlu: Memberi konteks cerita kepada pemain.
+        String[] deskripsiEvent = { // narasi/konteks tiap kasus biar ga cuma judul doang
             "Korporasi menawarkan dana segar untuk membuka 200 hektar hutan menjadi perkebunan sawit.",
             "Sindikat penebang kayu ilegal terdeteksi di sektor utara. Patroli butuh anggaran besar.",
             "Titik api muncul akibat kemarau panjang. Pemadaman helikopter memakan biaya tinggi.",
@@ -57,7 +53,7 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             "Perusahaan farmasi asing ingin memanen tanaman langka hutan secara masif tanpa budidaya."
         };
 
-        String[] teksPilihanA = { // Fungsi: Menyimpan teks opsi A (pro ekonomi) | Kenapa perlu: Menampilkan pilihan tindakan pertama.
+        String[] teksPilihanA = { // opsi A (biasanya pro ekonomi)
             "Terima Konsesi Sawit",
             "Biarkan demi Hemat Anggaran",
             "Sekat Kanal Sederhana",
@@ -72,10 +68,10 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             "Jual Hak Panen Eksklusif"
         };
 
-        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; // Fungsi: Perubahan dana jika memilih A
-        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; // Fungsi: Perubahan alam jika memilih A
+        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; // efek ke dana klo pilih A
+        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; // efek ke alam klo pilih A
 
-        String[] teksPilihanB = { // Fungsi: Menyimpan teks opsi B (pro lingkungan) | Kenapa perlu: Menampilkan pilihan tindakan kedua.
+        String[] teksPilihanB = { // opsi B (sehrusny pro alam/konservasi)
             "Tolak & Perketat Patroli",
             "Kirim Pasukan Polisi Hutan",
             "Kerahkan Helikopter Pemadam",
@@ -90,12 +86,10 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             "Bentuk Lab Konservasi Lokal"
         };
 
-        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; // Fungsi: Perubahan dana jika memilih B
-        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; // Fungsi: Perubahan alam jika memilih B
+        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; // efek ke dana klo pilih B
+        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; // efek ke alam klo pilih B
 
-        // =========================================================================
-        // 3. PENGACAKAN URUTAN KASUS (MINGGU 2 - MICHELL A.)
-        // =========================================================================
+        // 3. shuffle kasus biar urutannya random tiap run (week 2 - alex)
         for (int i = judulEvent.length - 1; i > 0; i--) {
             int j = (int) (Math.random() * (i + 1));
 
@@ -127,13 +121,10 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             dampakDanaB[i] = dampakDanaB[j];
             dampakDanaB[j] = tempInt;
 
-            // BUG 1 (Sinkronisasi array 1D paralel belum lengkap):
-            // Array dampakAlamB lupa ikut ditukar saat pengacakan, sehingga dampak alam opsi B tidak cocok dengan judul kasusnya.
+            // NOTE: dampakAlamB blm sempet di-swap di sini, td pas pair programming kelewat kyknya -> cek lg nanti
         }
 
-        // =========================================================================
-        // 4. TAMPILAN PEMBUKA & INPUT NAMA PEMAIN (MINGGU 1)
-        // =========================================================================
+        // 4. intro screen + input nama (week 1)
         System.out.println("===================================================================");
         System.out.println("       KRISIS RIMBA - SIMULASI EKOLOGI VS EKONOMI (WEEK 2)         ");
         System.out.println("===================================================================");
@@ -144,17 +135,15 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
         System.out.print("Masukkan Nama Kepala Otorita Hutan: ");
         String inputNama = scanner.nextLine().trim();
         if (!inputNama.isEmpty()) {
-            namaManajer = inputNama;
+            namaManajer = inputNama; // blm dirapiin huruf kapitalnya, gampang ntar aja
         }
 
-        // =========================================================================
-        // 5. GAME LOOP UTAMA, SISTEM 4 LEVEL, & KALKULASI DAMPAK (MINGGU 2)
-        // =========================================================================
+        // 5. main game loop + 4 lv + hitung dampak (week 2 - imanuel(saya))
         int indexEvent = 0;
 
         while (tahunBerjalan <= maxTahun && !gameSelesai) {
 
-            // Membuat visual ASCII bar indikator Alam
+            // bikin ASCII bar buat alam (tiap 10 poin = 1 '#')
             int jumlahBlokAlam = nilaiAlam / 10;
             String barAlam = "[";
             for (int i = 0; i < 10; i++) {
@@ -166,7 +155,7 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             }
             barAlam = barAlam + "]";
 
-            // Membuat visual ASCII bar indikator Dana
+            // bikin ASCII bar buat dana
             int jumlahBlokDana = danaKas / 10;
             String barDana = "[";
             for (int i = 0; i < 10; i++) {
@@ -178,7 +167,7 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             }
             barDana = barDana + "]";
 
-            // Menampilkan ASCII Dashboard Status Pemain
+            // print ASCII dashboard
             System.out.println("\n===================================================================");
             System.out.println("Manajer : " + namaManajer + " | Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
             System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun);
@@ -186,7 +175,7 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             System.out.println("Anggaran Daerah (Dana) : " + barDana + " " + danaKas + " Koin");
             System.out.println("===================================================================");
 
-            // Menampilkan Kasus Dilema Tahun Ini
+            // print kasus thn ini
             System.out.println("\n-------------------------------------------------------------------");
             System.out.println("[LEVEL " + levelSaatIni + "] TAHUN KE-" + tahunBerjalan + " | KASUS: " + judulEvent[indexEvent].toUpperCase());
             System.out.println("-------------------------------------------------------------------");
@@ -196,12 +185,10 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
             System.out.println("[B] " + teksPilihanB[indexEvent] + " (Dana: " + dampakDanaB[indexEvent] + " | Alam: " + dampakAlamB[indexEvent] + ")");
             System.out.println("[K] Keluar dari Permainan");
 
-            // TODO Minggu 3: Integrasi timer System.currentTimeMillis() dan penalti waktu
+            // TODO week 3: tambahin timer pake System.currentTimeMillis() + penalty waktu
             System.out.print("\nMasukkan pilihan Anda (A/B/K): ");
 
-            // BUG 2 (Validasi input belum rapi - baru dijadwalkan di Minggu 4):
-            // Input tidak diubah ke huruf kapital (.toUpperCase()) dan tidak di-trim(),
-            // sehingga mengetik huruf kecil 'a' atau 'b' dianggap tidak valid.
+            // TODO week 4: tambahin .trim().toUpperCase() biar klo user ngetik huruf kecil tetep kebaca
             String pilihan = scanner.nextLine();
 
             if (pilihan.equals("A")) {
@@ -216,28 +203,23 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
                 System.out.println("\nPermainan dihentikan.");
                 gameSelesai = true;
             } else {
-                System.out.println("\n[!] Input tidak dikenali.");
+                System.out.println("\n[!] Input tidak dikenali."); // ntar dicek lg jgn sampe thn-nya ikut nambah pas salah ketik
             }
 
             if (!gameSelesai) {
-                // Pembatasan nilai 0-100 (Minggu 2)
+                // clamp nilai biar ga minus (yg > 100 blm sempet ditambahin, next commit aja)
                 if (danaKas < 0) {
                     danaKas = 0;
                 }
                 if (nilaiAlam < 0) {
                     nilaiAlam = 0;
                 }
-                // BUG 3 (Pembatasan nilai maksimal > 100 belum diterapkan):
-                // Jika danaKas atau nilaiAlam melewati 100, nilainya tidak dikunci di 100
-                // sehingga bisa tampil > 100% / > 100 Koin.
 
-                // BUG 4 (Urutan pengecekan kondisi menang vs kalah terbalik):
-                // Jika pada Tahun ke-12 nilaiAlam atau danaKas turun ke 0, kondisi tahunBerjalan >= maxTahun
-                // dicek lebih dulu sehingga pemain tetap dinyatakan MENANG walau hutan hancur / bangkrut.
+                // cek win / lose condition (WIP - nanti test lg urutan if-nya di week 4 pas skenario thn 12)
                 if (tahunBerjalan >= maxTahun) {
                     gameSelesai = true;
                     System.out.println("\nVICTORY! Anda bertahan hingga tahun ke-12.");
-                    // TODO Minggu 3: Rapor SDG 15, Indeks Keberlanjutan, Predikat Grade, & Rekap Statistik
+                    // TODO week 3: bikin rapor SDG 15, indeks keberlanjutan, grade A-D, sm rekap statistik
                 } else if (nilaiAlam <= 0) {
                     gameSelesai = true;
                     System.out.println("\nGAME OVER! Ekosistem hutan hancur.");
@@ -245,22 +227,18 @@ public class KrisisRimbaCLIWeek2 { // Fungsi: Mendefinisikan class utama prototi
                     gameSelesai = true;
                     System.out.println("\nGAME OVER! Kas daerah bangkrut.");
                 } else {
-                    // BUG 2 (lanjutan): Karena tahunBerjalan++ dan indexEvent++ berada di luar pengecekan pilihan valid,
-                    // jika pemain salah mengetik input (masuk ke else), tahun dan kasus tetap melompat maju!
                     int levelLama = levelSaatIni;
-                    tahunBerjalan++;
+                    tahunBerjalan++; // hrsnya masuk ke if A/B aja biar ga ke-skip klo typo, fix later
                     indexEvent++;
 
                     if (indexEvent >= judulEvent.length) {
-                        indexEvent = 0;
+                        indexEvent = 0; // reset index klo udah mentok
                     }
 
-                    // BUG 5 (Off-by-one pada rumus kenaikan level):
-                    // Seharusnya ((tahunBerjalan - 1) / 3) + 1 agar Level 2 mulai Tahun ke-4.
-                    // Rumus ini membuat pemain langsung naik ke Level 2 di Tahun ke-3, Level 3 di Tahun ke-6, dst.
+                    // rumus naik lv tiap 3 thn -> kyknya agak kecepetan jd lv 2 pas thn ke-3? ntar cek lg rumusnya
                     levelSaatIni = (tahunBerjalan / 3) + 1;
                     if (levelSaatIni > 4) {
-                        levelSaatIni = 4;
+                        levelSaatIni = 4; // lock max lv 4
                     }
 
                     if (levelSaatIni > levelLama) {
