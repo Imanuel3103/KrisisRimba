@@ -237,9 +237,7 @@ public class KrisisRimba extends JFrame {
         }
     }
 
-    // =========================================================================
     // SISTEM PROGRESI LEVEL & PENINGKATAN KESULITAN DINAMIS
-    // =========================================================================
     private void perbaruiParameterLevel() {
         // Setiap 3 tahun naik 1 Level (Tahun 1-3: Lv1, 4-6: Lv2, 7-9: Lv3, 10-12: Lv4)
         levelSaatIni = Math.min(4, ((tahunBerjalan - 1) / 3) + 1);
@@ -263,7 +261,7 @@ public class KrisisRimba extends JFrame {
                 break;
         }
     }
-
+    // Opsi pemilihan pro Alam atau pro Dana
     private void initData() {
         daftarEvent = new ArrayList<>();
 
@@ -340,6 +338,7 @@ public class KrisisRimba extends JFrame {
                 "Bentuk Laboratorium Konservasi Lokal", -16, 12
         ));
 
+        // pemilihan acara yang akan terjadi pada game tersebut
         Collections.shuffle(daftarEvent);
 
         faktaSDG15 = new String[]{
@@ -350,9 +349,8 @@ public class KrisisRimba extends JFrame {
         };
     }
 
-    // =========================================================================
+
     // 6. METHODS (Procedure: void & Function: Return Value)
-    // =========================================================================
     private void initGUI() {
         JPanel mainPanel = new JPanel(new BorderLayout(12, 12));
         mainPanel.setBorder(new EmptyBorder(15, 15, 15, 15));
