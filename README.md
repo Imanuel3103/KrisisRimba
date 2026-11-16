@@ -6,8 +6,8 @@ Simulasi Dilema Ekologi vs Ekonomi bertema **UN SDG 15 (*Life on Land*)**
 ## Anggota Kelompok
 | Nama | NIM |
 | :--- | :--- |
-| Alex | 1076012610041 |
-| Immanuel | 1076012610054 |
+| Michell Alaxis Budiman | 1076012610041 |
+| Imanuel Brilliant Chandra | 1076012610054 |
 
 ---
 
