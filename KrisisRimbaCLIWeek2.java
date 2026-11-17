@@ -1,10 +1,10 @@
-import java.util.Scanner; // utk baca input keyboard dr user di CLI
+import java.util.Scanner;
 
-public class KrisisRimbaCLIWeek2 { // class utama versi week 2
+public class KrisisRimbaCLIWeek2 {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in); // scanner buat nangkep input nama sm pilihan user
+        Scanner scanner = new Scanner(System.in);
 
         // 1. vars dasar (week 1 - 2)
         int maxTahun = 12; // batas game smpe 12 thn
@@ -16,7 +16,7 @@ public class KrisisRimbaCLIWeek2 { // class utama versi week 2
         boolean gameSelesai = false; // flag buat stop main loop
 
         // 2. array 1D paralel (week 1 - katong)
-        String[] namaWilayahLevel = { // list nama wilayah per lv
+        String[] namaWilayahLevel = { // list nama wilayah per lvl
             "Hutan Lindung Desa",
             "Taman Nasional Provinsi",
             "Cagar Biosfer Nasional",
@@ -53,7 +53,7 @@ public class KrisisRimbaCLIWeek2 { // class utama versi week 2
             "Perusahaan farmasi asing ingin memanen tanaman langka hutan secara masif tanpa budidaya."
         };
 
-        String[] teksPilihanA = { // opsi A (biasanya pro ekonomi)
+        String[] teksPilihanA = { // opsi A (seharusnya pro ekonomi)
             "Terima Konsesi Sawit",
             "Biarkan demi Hemat Anggaran",
             "Sekat Kanal Sederhana",
