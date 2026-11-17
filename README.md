@@ -70,13 +70,6 @@ Dibangun dengan konsep pemrograman dasar (prosedural, tipe data primitif, array 
 - Input pilihan `[A]`, `[B]`, atau `[K]` untuk keluar.
 - Rekap statistik tahunan, fakta edukasi **SDG 15**, serta konfirmasi **bermain lagi (`Y/N`)** setelah permainan berakhir.
 
-### 2. Versi GUI (`src/KrisisRimbaGUI.java`)
-Dibangun menggunakan **Java Swing**, *custom 2D rendering*, dan audio latar/efek suara:
-- Visualisasi hutan dinamis (*ForestCanvas*) yang berubah sesuai kondisi alam (pohon lebat, sungai jernih/tercemar, asap, dan tunggul kayu).
-- Skala kesulitan progresif tiap level (`1.00x` hingga `1.75x`), beban pemeliharaan tahunan, serta risiko cuaca ekstrem (*El Niño*) mulai Level 3.
-- Fitur **Simpan & Muat Progress** ke file `savegame_krisisrimba.txt`.
-- Musik latar & efek suara dengan tombol **Mute/Unmute**.
-
 ---
 
 ## Cara Menjalankan
