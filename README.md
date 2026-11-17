@@ -61,9 +61,8 @@ Setiap tahun pemain menghadapi satu kasus dilema (diacak setiap sesi permainan b
 
 ---
 
-## Dua Mode Permainan
+## Mode Permainan
 
-### 1. Versi CLI (`src/KrisisRimbaCLI.java`)
 Dibangun dengan konsep pemrograman dasar (prosedural, tipe data primitif, array 1 dimensi, percabangan, dan perulangan):
 - Dashboard status berbasis teks lengkap dengan bar visual `[##########]`.
 - **Timer hitung mundur *real-time* di terminal**: jika waktu habis (`0 detik`) tanpa input, penalti keterlambatan birokrasi (**Alam `-5` & Dana `-5`**) langsung diterapkan otomatis dan giliran berlanjut.
@@ -77,7 +76,7 @@ Dibangun dengan konsep pemrograman dasar (prosedural, tipe data primitif, array 
 ### Prasyarat
 - **Java Development Kit (JDK)** versi 21 atau lebih baru (disarankan **JDK 25+**).
 
-### Menjalankan Versi CLI
+### Menjalankan game nya
 ```bash
 javac -d bin src/KrisisRimbaCLI.java
 java -cp bin KrisisRimbaCLI
