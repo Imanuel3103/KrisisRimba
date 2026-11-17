@@ -135,10 +135,10 @@ public class KrisisRimbaCLIWeek2 {
         System.out.print("Masukkan Nama Kepala Otorita Hutan: ");
         String inputNama = scanner.nextLine().trim();
         if (!inputNama.isEmpty()) {
-            namaManajer = inputNama; // blm dirapiin huruf kapitalnya, gampang ntar aja
+            namaManajer = inputNama; // blm dirapiin huruf kapitalnya, gampang nti ae
         }
 
-        // 5. main game loop + 4 lv + hitung dampak (week 2 - imanuel(saya))
+        // 5. main game loop + 4 lv + hitung dampak (week 2 - imanuel)
         int indexEvent = 0;
 
         while (tahunBerjalan <= maxTahun && !gameSelesai) {
@@ -155,7 +155,7 @@ public class KrisisRimbaCLIWeek2 {
             }
             barAlam = barAlam + "]";
 
-            // bikin ASCII bar buat dana
+            // bikin bar buat dana
             int jumlahBlokDana = danaKas / 10;
             String barDana = "[";
             for (int i = 0; i < 10; i++) {
@@ -167,7 +167,7 @@ public class KrisisRimbaCLIWeek2 {
             }
             barDana = barDana + "]";
 
-            // print ASCII dashboard
+            // print dashboard
             System.out.println("\n===================================================================");
             System.out.println("Manajer : " + namaManajer + " | Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
             System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun);
@@ -185,10 +185,10 @@ public class KrisisRimbaCLIWeek2 {
             System.out.println("[B] " + teksPilihanB[indexEvent] + " (Dana: " + dampakDanaB[indexEvent] + " | Alam: " + dampakAlamB[indexEvent] + ")");
             System.out.println("[K] Keluar dari Permainan");
 
-            // TODO week 3: tambahin timer pake System.currentTimeMillis() + penalty waktu
+            // jok lali week 3: tambahin timer pake System.currentTimeMillis() + penalty waktu
             System.out.print("\nMasukkan pilihan Anda (A/B/K): ");
 
-            // TODO week 4: tambahin .trim().toUpperCase() biar klo user ngetik huruf kecil tetep kebaca
+            // jok lali week 4: tambahin .trim().toUpperCase() biar klo user ngetik huruf kecil tetep kebaca
             String pilihan = scanner.nextLine();
 
             if (pilihan.equals("A")) {
@@ -203,7 +203,7 @@ public class KrisisRimbaCLIWeek2 {
                 System.out.println("\nPermainan dihentikan.");
                 gameSelesai = true;
             } else {
-                System.out.println("\n[!] Input tidak dikenali."); // ntar dicek lg jgn sampe thn-nya ikut nambah pas salah ketik
+                System.out.println("\n[!] Input tidak dikenali."); // nti dicek lg jgn sampe thn-nya ikut nambah pas salah ketik
             }
 
             if (!gameSelesai) {
@@ -219,7 +219,7 @@ public class KrisisRimbaCLIWeek2 {
                 if (tahunBerjalan >= maxTahun) {
                     gameSelesai = true;
                     System.out.println("\nVICTORY! Anda bertahan hingga tahun ke-12.");
-                    // TODO week 3: bikin rapor SDG 15, indeks keberlanjutan, grade A-D, sm rekap statistik
+                    // TODO week 3: bikin rapor SDG 15, indeks keberlanjutan, grade A-D, sm rekap statistik++`
                 } else if (nilaiAlam <= 0) {
                     gameSelesai = true;
                     System.out.println("\nGAME OVER! Ekosistem hutan hancur.");
