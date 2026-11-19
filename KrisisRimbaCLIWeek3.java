@@ -14,6 +14,11 @@ public class KrisisRimbaCLIWeek3 {
         int levelSaatIni = 1; 
         String namaManajer = "Rimbawan"; 
         boolean gameSelesai = false; 
+        boolean menang = false;
+        int[] riwayatAlam = new int[maxTahun];
+        int[] riwayatDana = new int[maxTahun];
+        int jumlahTahunTercatat = 0;
+        String pesanAkhir = "Permainan dihentikan oleh pemain.";
 
         String[] namaWilayahLevel = { 
             "Hutan Lindung Desa",
@@ -205,25 +210,41 @@ public class KrisisRimbaCLIWeek3 {
             }
 
             if (!gameSelesai) {
-                // clamp nilai biar ga minus (yg > 100 blm sempet ditambahin, next commit aja)
+                boolean keputusanValid = pilihan.equals("A") || pilihan.equals("B");
+
+                if (!keputusanValid) {
+                    continue;
+                }
+
+                // clamp nilai biar tetap di range 0-100
                 if (danaKas < 0) {
                     danaKas = 0;
+                }
+                if (danaKas > 100) {
+                    danaKas = 100;
                 }
                 if (nilaiAlam < 0) {
                     nilaiAlam = 0;
                 }
+                if (nilaiAlam > 100) {
+                    nilaiAlam = 100;
+                }
 
-                // cek win / lose condition (WIP - nanti test lg urutan if-nya di week 4 pas skenario thn 12)
-                if (tahunBerjalan >= maxTahun) {
+                int indeksTahun = tahunBerjalan - 1;
+                riwayatAlam[indeksTahun] = nilaiAlam;
+                riwayatDana[indeksTahun] = danaKas;
+                jumlahTahunTercatat = tahunBerjalan;
+
+                if (nilaiAlam <= 0) {
                     gameSelesai = true;
-                    System.out.println("\nVICTORY! Anda bertahan hingga tahun ke-12.");
-                    // TODO week 3: bikin rapor SDG 15, indeks keberlanjutan, grade A-D, sm rekap statistik
-                } else if (nilaiAlam <= 0) {
-                    gameSelesai = true;
-                    System.out.println("\nGAME OVER! Ekosistem hutan hancur.");
+                    pesanAkhir = "GAME OVER! Ekosistem hutan hancur.";
                 } else if (danaKas <= 0) {
                     gameSelesai = true;
-                    System.out.println("\nGAME OVER! Kas daerah bangkrut.");
+                    pesanAkhir = "GAME OVER! Kas daerah bangkrut.";
+                } else if (tahunBerjalan >= maxTahun) {
+                    gameSelesai = true;
+                    menang = true;
+                    pesanAkhir = "VICTORY! Anda bertahan hingga tahun ke-12.";
                 } else {
                     int levelLama = levelSaatIni;
                     tahunBerjalan++; // hrsnya masuk ke if A/B aja biar ga ke-skip klo typo, fix later
@@ -244,8 +265,50 @@ public class KrisisRimbaCLIWeek3 {
                     }
                 }
             }
+            
+        }
+    // GPT Astra: Added the calculation of the sustainability index and the final report output after the game loop.
+
+        double indeksKeberlanjutan = hitungIndeksKeberlanjutan(
+            riwayatAlam, riwayatDana, jumlahTahunTercatat, maxTahun
+        );
+        String predikat = tentukanPredikatGrade(indeksKeberlanjutan, menang);
+
+        System.out.println("\n===================================================================");
+        System.out.println(pesanAkhir);
+        System.out.println("===================================================================");
+        System.out.println("LAPORAN KINERJA MANAJER : " + namaManajer.toUpperCase());
+        System.out.println("Level Tertinggi         : Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
+        System.out.println("Lama Menjabat           : " + jumlahTahunTercatat + " dari " + maxTahun + " Tahun");
+        System.out.println("Indeks Keberlanjutan    : " + indeksKeberlanjutan + " / 100.0");
+        System.out.println("Predikat Akhir          : " + predikat);
+        System.out.println("Status Akhir            : " + (menang ? "BERHASIL" : (jumlahTahunTercatat < tahunBerjalan ? "DIHENTIKAN" : "GAGAL")));
+        System.out.println("\n--- Rekap Statistik Tahunan ---");
+        for (int i = 0; i < jumlahTahunTercatat; i++) {
+            System.out.println("Tahun ke-" + (i + 1) + " -> Alam: " + riwayatAlam[i] + "% | Dana: " + riwayatDana[i] + " Koin");
         }
 
         scanner.close();
+    }
+
+    private static double hitungIndeksKeberlanjutan(
+        int[] riwayatAlam, int[] riwayatDana, int jumlahTahunTercatat, int maxTahun
+    ) {
+        double totalSkor = 0.0;
+        for (int i = 0; i < jumlahTahunTercatat; i++) {
+            totalSkor += (riwayatAlam[i] * 0.65) + (riwayatDana[i] * 0.35);
+        }
+        return Math.round((totalSkor / maxTahun) * 100.0) / 100.0;
+    }
+
+    private static String tentukanPredikatGrade(double indeksKeberlanjutan, boolean menang) {
+        if (!menang) {
+            return "GRADE D (Darurat Ekologi & Finansial)";
+        } else if (indeksKeberlanjutan >= 80) {
+            return "GRADE A (Pelopor Konservasi SDG 15)";
+        } else if (indeksKeberlanjutan >= 60) {
+            return "GRADE B (Manajer Rimba Seimbang)";
+        }
+        return "GRADE C (Eksploitasi Berisiko Tinggi)";
     }
 }
