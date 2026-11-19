@@ -7,23 +7,22 @@ public class KrisisRimbaCLIWeek3 {
         Scanner scanner = new Scanner(System.in);
 
         // 1. vars dasar (week 1 - 2)
-        int maxTahun = 12; // batas game smpe 12 thn
-        int nilaiAlam = 100; // skor awal hutan (0-100)
-        int danaKas = 50; // modal awal kas daerah
-        int tahunBerjalan = 1; // counter thn skrg
-        int levelSaatIni = 1; // lv skrg (1-4)
-        String namaManajer = "Rimbawan"; // default name klo user langsung enter
-        boolean gameSelesai = false; // flag buat stop main loop
+        int maxTahun = 12; 
+        int nilaiAlam = 100; 
+        int danaKas = 50; 
+        int tahunBerjalan = 1; 
+        int levelSaatIni = 1; 
+        String namaManajer = "Rimbawan"; 
+        boolean gameSelesai = false; 
 
-        // 2. array 1D paralel (week 1 - katong)
-        String[] namaWilayahLevel = { // list nama wilayah per lvl
+        String[] namaWilayahLevel = { 
             "Hutan Lindung Desa",
             "Taman Nasional Provinsi",
             "Cagar Biosfer Nasional",
             "Paru-Paru Dunia (Global)"
         };
 
-        String[] judulEvent = { // 12 judul kasus dilema (riset SDG 15 & FAO)
+        String[] judulEvent = { 
             "Tawaran Konsesi Kelapa Sawit",
             "Pembalakan Liar (Illegal Logging)",
             "Kebakaran Lahan Gambut Kemarau",
@@ -38,7 +37,7 @@ public class KrisisRimbaCLIWeek3 {
             "Eksplorasi Tanaman Obat Langka"
         };
 
-        String[] deskripsiEvent = { // narasi/konteks tiap kasus biar ga cuma judul doang
+        String[] deskripsiEvent = { 
             "Korporasi menawarkan dana segar untuk membuka 200 hektar hutan menjadi perkebunan sawit.",
             "Sindikat penebang kayu ilegal terdeteksi di sektor utara. Patroli butuh anggaran besar.",
             "Titik api muncul akibat kemarau panjang. Pemadaman helikopter memakan biaya tinggi.",
@@ -53,7 +52,7 @@ public class KrisisRimbaCLIWeek3 {
             "Perusahaan farmasi asing ingin memanen tanaman langka hutan secara masif tanpa budidaya."
         };
 
-        String[] teksPilihanA = { // opsi A (seharusnya pro ekonomi)
+        String[] teksPilihanA = { 
             "Terima Konsesi Sawit",
             "Biarkan demi Hemat Anggaran",
             "Sekat Kanal Sederhana",
@@ -68,10 +67,10 @@ public class KrisisRimbaCLIWeek3 {
             "Jual Hak Panen Eksklusif"
         };
 
-        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; // efek ke dana klo pilih A
-        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; // efek ke alam klo pilih A
+        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; 
+        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; 
 
-        String[] teksPilihanB = { // opsi B (sehrusny pro alam/konservasi)
+        String[] teksPilihanB = { 
             "Tolak & Perketat Patroli",
             "Kirim Pasukan Polisi Hutan",
             "Kerahkan Helikopter Pemadam",
@@ -86,10 +85,9 @@ public class KrisisRimbaCLIWeek3 {
             "Bentuk Lab Konservasi Lokal"
         };
 
-        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; // efek ke dana klo pilih B
-        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; // efek ke alam klo pilih B
+        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; 
+        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; 
 
-        // 3. shuffle kasus biar urutannya random tiap run (week 2 - alex)
         for (int i = judulEvent.length - 1; i > 0; i--) {
             int j = (int) (Math.random() * (i + 1));
 
@@ -121,12 +119,12 @@ public class KrisisRimbaCLIWeek3 {
             dampakDanaB[i] = dampakDanaB[j];
             dampakDanaB[j] = tempInt;
 
-            // NOTE: dampakAlamB blm sempet di-swap di sini, td pas pair programming kelewat kyknya -> cek lg nanti
+            
         }
 
         // 4. intro screen + input nama (week 1)
         System.out.println("===================================================================");
-        System.out.println("       KRISIS RIMBA - SIMULASI EKOLOGI VS EKONOMI (WEEK 2)         ");
+        System.out.println("       KRISIS RIMBA - SIMULASI EKOLOGI VS EKONOMI (WEEK 3)         ");
         System.out.println("===================================================================");
         System.out.println("Tugas Anda: Menjaga keseimbangan Nilai Alam dan Dana Kas daerah");
         System.out.println("selama 12 tahun (4 Level). [Catatan: Timer & Rapor menyusul di Minggu 3]");
@@ -135,7 +133,7 @@ public class KrisisRimbaCLIWeek3 {
         System.out.print("Masukkan Nama Kepala Otorita Hutan: ");
         String inputNama = scanner.nextLine().trim();
         if (!inputNama.isEmpty()) {
-            namaManajer = inputNama; // blm dirapiin huruf kapitalnya, gampang ntar aja
+            namaManajer = inputNama; 
         }
 
         // 5. main game loop + 4 lv + hitung dampak (week 2 - imanuel(saya))
@@ -167,7 +165,7 @@ public class KrisisRimbaCLIWeek3 {
             }
             barDana = barDana + "]";
 
-            // print ASCII dashboard
+            
             System.out.println("\n===================================================================");
             System.out.println("Manajer : " + namaManajer + " | Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
             System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun);
@@ -175,7 +173,7 @@ public class KrisisRimbaCLIWeek3 {
             System.out.println("Anggaran Daerah (Dana) : " + barDana + " " + danaKas + " Koin");
             System.out.println("===================================================================");
 
-            // print kasus thn ini
+           
             System.out.println("\n-------------------------------------------------------------------");
             System.out.println("[LEVEL " + levelSaatIni + "] TAHUN KE-" + tahunBerjalan + " | KASUS: " + judulEvent[indexEvent].toUpperCase());
             System.out.println("-------------------------------------------------------------------");
