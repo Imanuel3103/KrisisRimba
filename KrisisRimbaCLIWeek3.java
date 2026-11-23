@@ -1,33 +1,32 @@
-import java.util.Scanner;
+import java.io.BufferedReader; // biar bisa cek ready() buat live countdown timer
+import java.io.InputStreamReader;
 
 public class KrisisRimbaCLIWeek3 {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        BufferedReader inputReader = new BufferedReader(new InputStreamReader(System.in));
 
-        // 1. vars dasar (week 1 - 2)
-        int maxTahun = 12; 
-        int nilaiAlam = 100; 
-        int danaKas = 50; 
-        int tahunBerjalan = 1; 
-        int levelSaatIni = 1; 
-        String namaManajer = "Rimbawan"; 
-        boolean gameSelesai = false; 
-        boolean menang = false;
+        int maxTahun = 12;
+        int nilaiAlam = 100;
+        int danaKas = 50;
+        int tahunBerjalan = 1;
+        int levelSaatIni = 1;
+        int batasDetikLevel = 15;
+        String namaManajer = "Rimbawan";
+        boolean gameSelesai = false;
+
         int[] riwayatAlam = new int[maxTahun];
         int[] riwayatDana = new int[maxTahun];
-        int jumlahTahunTercatat = 0;
-        String pesanAkhir = "Permainan dihentikan oleh pemain.";
 
-        String[] namaWilayahLevel = { 
+        String[] namaWilayahLevel = {
             "Hutan Lindung Desa",
             "Taman Nasional Provinsi",
             "Cagar Biosfer Nasional",
             "Paru-Paru Dunia (Global)"
         };
 
-        String[] judulEvent = { 
+        String[] judulEvent = {
             "Tawaran Konsesi Kelapa Sawit",
             "Pembalakan Liar (Illegal Logging)",
             "Kebakaran Lahan Gambut Kemarau",
@@ -42,7 +41,7 @@ public class KrisisRimbaCLIWeek3 {
             "Eksplorasi Tanaman Obat Langka"
         };
 
-        String[] deskripsiEvent = { 
+        String[] deskripsiEvent = {
             "Korporasi menawarkan dana segar untuk membuka 200 hektar hutan menjadi perkebunan sawit.",
             "Sindikat penebang kayu ilegal terdeteksi di sektor utara. Patroli butuh anggaran besar.",
             "Titik api muncul akibat kemarau panjang. Pemadaman helikopter memakan biaya tinggi.",
@@ -57,7 +56,7 @@ public class KrisisRimbaCLIWeek3 {
             "Perusahaan farmasi asing ingin memanen tanaman langka hutan secara masif tanpa budidaya."
         };
 
-        String[] teksPilihanA = { 
+        String[] teksPilihanA = {
             "Terima Konsesi Sawit",
             "Biarkan demi Hemat Anggaran",
             "Sekat Kanal Sederhana",
@@ -72,10 +71,10 @@ public class KrisisRimbaCLIWeek3 {
             "Jual Hak Panen Eksklusif"
         };
 
-        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; 
-        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; 
+        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 };
+        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 };
 
-        String[] teksPilihanB = { 
+        String[] teksPilihanB = {
             "Tolak & Perketat Patroli",
             "Kirim Pasukan Polisi Hutan",
             "Kerahkan Helikopter Pemadam",
@@ -90,8 +89,15 @@ public class KrisisRimbaCLIWeek3 {
             "Bentuk Lab Konservasi Lokal"
         };
 
-        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; 
-        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; 
+        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 };
+        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 };
+
+        String[] faktaSDG15 = {
+            "Fakta SDG 15: Dunia kehilangan sekitar 10 juta hektar hutan setiap tahun akibat ekspansi lahan.",
+            "Fakta SDG 15: Hutan menampung lebih dari 80% spesies amfibi dan 68% mamalia darat di dunia.",
+            "Fakta SDG 15: Sekitar 1,6 miliar manusia bergantung langsung pada hutan untuk penghidupan.",
+            "Fakta SDG 15: Degradasi lahan berdampak buruk bagi 3,2 miliar penduduk bumi."
+        };
 
         for (int i = judulEvent.length - 1; i > 0; i--) {
             int j = (int) (Math.random() * (i + 1));
@@ -124,29 +130,36 @@ public class KrisisRimbaCLIWeek3 {
             dampakDanaB[i] = dampakDanaB[j];
             dampakDanaB[j] = tempInt;
 
-            
+            tempInt = dampakAlamB[i];
+            dampakAlamB[i] = dampakAlamB[j];
+            dampakAlamB[j] = tempInt;
         }
 
-        // 4. intro screen + input nama (week 1)
         System.out.println("===================================================================");
         System.out.println("       KRISIS RIMBA - SIMULASI EKOLOGI VS EKONOMI (WEEK 3)         ");
         System.out.println("===================================================================");
         System.out.println("Tugas Anda: Menjaga keseimbangan Nilai Alam dan Dana Kas daerah");
-        System.out.println("selama 12 tahun (4 Level). [Catatan: Timer & Rapor menyusul di Minggu 3]");
+        System.out.println("selama 12 tahun (4 Level). Jawab sebelum batas waktu habis!");
         System.out.println("===================================================================\n");
 
         System.out.print("Masukkan Nama Kepala Otorita Hutan: ");
-        String inputNama = scanner.nextLine().trim();
+        String inputNama = "";
+        try {
+            String barisNama = inputReader.readLine();
+            if (barisNama != null) {
+                inputNama = barisNama.trim();
+            }
+        } catch (Exception e) {
+            inputNama = "";
+        }
         if (!inputNama.isEmpty()) {
-            namaManajer = inputNama; 
+            namaManajer = inputNama; // nanti week 4: rapihin format Title Case nama manajer
         }
 
-        // 5. main game loop + 4 lv + hitung dampak (week 2 - imanuel(saya))
         int indexEvent = 0;
 
         while (tahunBerjalan <= maxTahun && !gameSelesai) {
 
-            // bikin ASCII bar buat alam (tiap 10 poin = 1 '#')
             int jumlahBlokAlam = nilaiAlam / 10;
             String barAlam = "[";
             for (int i = 0; i < 10; i++) {
@@ -158,7 +171,6 @@ public class KrisisRimbaCLIWeek3 {
             }
             barAlam = barAlam + "]";
 
-            // bikin ASCII bar buat dana
             int jumlahBlokDana = danaKas / 10;
             String barDana = "[";
             for (int i = 0; i < 10; i++) {
@@ -170,15 +182,13 @@ public class KrisisRimbaCLIWeek3 {
             }
             barDana = barDana + "]";
 
-            
             System.out.println("\n===================================================================");
             System.out.println("Manajer : " + namaManajer + " | Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
-            System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun);
+            System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun + " | Batas Waktu: " + batasDetikLevel + " detik");
             System.out.println("Ekosistem Hutan (Alam) : " + barAlam + " " + nilaiAlam + "%");
             System.out.println("Anggaran Daerah (Dana) : " + barDana + " " + danaKas + " Koin");
             System.out.println("===================================================================");
 
-           
             System.out.println("\n-------------------------------------------------------------------");
             System.out.println("[LEVEL " + levelSaatIni + "] TAHUN KE-" + tahunBerjalan + " | KASUS: " + judulEvent[indexEvent].toUpperCase());
             System.out.println("-------------------------------------------------------------------");
@@ -188,35 +198,103 @@ public class KrisisRimbaCLIWeek3 {
             System.out.println("[B] " + teksPilihanB[indexEvent] + " (Dana: " + dampakDanaB[indexEvent] + " | Alam: " + dampakAlamB[indexEvent] + ")");
             System.out.println("[K] Keluar dari Permainan");
 
-            // TODO week 3: tambahin timer pake System.currentTimeMillis() + penalty waktu
-            System.out.print("\nMasukkan pilihan Anda (A/B/K): ");
+            // live countdown timer pake System.currentTimeMillis() + auto-timeout
+            System.out.println("\n[TIMER] Batas waktu memutuskan pada Level " + levelSaatIni + ": " + batasDetikLevel + " detik!");
 
-            // TODO week 4: tambahin .trim().toUpperCase() biar klo user ngetik huruf kecil tetep kebaca
-            String pilihan = scanner.nextLine();
+            String pilihan = "";
+            boolean waktuHabis = false;
+            double waktuMulai = System.currentTimeMillis();
+            int sisaDetikSebelumnya = -1;
 
-            if (pilihan.equals("A")) {
-                System.out.println(">> Keputusan: " + teksPilihanA[indexEvent]);
-                danaKas = danaKas + dampakDanaA[indexEvent];
-                nilaiAlam = nilaiAlam + dampakAlamA[indexEvent];
-            } else if (pilihan.equals("B")) {
-                System.out.println(">> Keputusan: " + teksPilihanB[indexEvent]);
-                danaKas = danaKas + dampakDanaB[indexEvent];
-                nilaiAlam = nilaiAlam + dampakAlamB[indexEvent];
-            } else if (pilihan.equals("K")) {
-                System.out.println("\nPermainan dihentikan.");
-                gameSelesai = true;
-            } else {
-                System.out.println("\n[!] Input tidak dikenali."); // ntar dicek lg jgn sampe thn-nya ikut nambah pas salah ketik
-            }
+            try {
+                while (true) {
+                    double waktuSekarang = System.currentTimeMillis();
+                    int detikBerjalan = (int) ((waktuSekarang - waktuMulai) / 1000.0);
+                    int sisaDetik = batasDetikLevel - detikBerjalan;
+                    if (sisaDetik < 0) {
+                        sisaDetik = 0;
+                    }
 
-            if (!gameSelesai) {
-                boolean keputusanValid = pilihan.equals("A") || pilihan.equals("B");
+                    if (sisaDetik != sisaDetikSebelumnya) {
+                        int jumlahBlokWaktu = (int) Math.ceil((sisaDetik * 10.0) / batasDetikLevel);
+                        String barWaktu = "[";
+                        for (int i = 0; i < 10; i++) {
+                            if (i < jumlahBlokWaktu) {
+                                barWaktu = barWaktu + "#";
+                            } else {
+                                barWaktu = barWaktu + "-";
+                            }
+                        }
+                        barWaktu = barWaktu + "]";
 
-                if (!keputusanValid) {
-                    continue;
+                        if (sisaDetik > 0) {
+                            String teksDetik = (sisaDetik < 10) ? ("0" + sisaDetik) : ("" + sisaDetik);
+                            System.out.print("\r[TIMER] Sisa Waktu: " + teksDetik + " detik " + barWaktu + " | Pilihan (A/B/K): ");
+                        } else {
+                            System.out.println("\r[TIMER] WAKTU HABIS! (-5)    " + barWaktu + " | Waktu berakhir!     ");
+                        }
+                        System.out.flush();
+                        sisaDetikSebelumnya = sisaDetik;
+                    }
+
+                    if (inputReader.ready()) {
+                        break;
+                    }
+
+                    if (sisaDetik <= 0) {
+                        waktuHabis = true;
+                        break;
+                    }
+
+                    Thread.sleep(100);
                 }
 
-                // clamp nilai biar tetap di range 0-100
+                if (!waktuHabis) {
+                    String barisPilihan = inputReader.readLine();
+                    if (barisPilihan == null) {
+                        gameSelesai = true;
+                        break;
+                    }
+                    pilihan = barisPilihan.toUpperCase(); // nanti week 4: tambahin .trim() biar aman klo kepencet spasi
+                }
+            } catch (Exception e) {
+                pilihan = "";
+            }
+
+            double waktuSelesai = System.currentTimeMillis();
+
+            double durasiBerpikir = (waktuSelesai - waktuMulai) / 1000.0; // ms -> detik
+            double durasiTampil = Math.round(durasiBerpikir * 10.0) / 10.0;
+
+            if (waktuHabis || pilihan.equals("A") || pilihan.equals("B")) {
+                if (waktuHabis) {
+                    System.out.println("\n[!] WAKTU HABIS! Anda tidak mengambil keputusan dalam " + batasDetikLevel + " detik.");
+                    System.out.println(">> Penalti keterlambtan birokrasi: Alam -5 dan Dana -5."); // blm fix typo
+                    danaKas = danaKas - 5;
+                    nilaiAlam = nilaiAlam - 5;
+                } else {
+                    System.out.println("\n>> Waktu berpikir Anda: " + durasiTampil + " detik (Batas: " + batasDetikLevel + " detik).");
+
+                    int penaltiDana = 0;
+                    int penaltiAlam = 0;
+
+                    if (durasiBerpikir >= batasDetikLevel) { // penalti telat jawab
+                        penaltiDana = -5;
+                        penaltiAlam = -5;
+                        System.out.println("[!] WAKTU HABIS! Keterlambtan birokrasi membuat Alam -5 dan Dana -5."); //blm fix
+                    }
+
+                    if (pilihan.equals("A")) {
+                        System.out.println(">> Keputusan: " + teksPilihanA[indexEvent]);
+                        danaKas = danaKas + dampakDanaA[indexEvent] + penaltiDana;
+                        nilaiAlam = nilaiAlam + dampakAlamA[indexEvent] + penaltiAlam;
+                    } else {
+                        System.out.println(">> Keputusan: " + teksPilihanB[indexEvent]);
+                        danaKas = danaKas + dampakDanaB[indexEvent] + penaltiDana;
+                        nilaiAlam = nilaiAlam + dampakAlamB[indexEvent] + penaltiAlam;
+                    }
+                }
+
                 if (danaKas < 0) {
                     danaKas = 0;
                 }
@@ -233,82 +311,111 @@ public class KrisisRimbaCLIWeek3 {
                 int indeksTahun = tahunBerjalan - 1;
                 riwayatAlam[indeksTahun] = nilaiAlam;
                 riwayatDana[indeksTahun] = danaKas;
-                jumlahTahunTercatat = tahunBerjalan;
+
+                boolean menang = false;
+                String pesanAkhir = "";
 
                 if (nilaiAlam <= 0) {
                     gameSelesai = true;
-                    pesanAkhir = "GAME OVER! Ekosistem hutan hancur.";
+                    pesanAkhir = "GAME OVER: EKOSISTEM HUTAN HANCUR!\nEksploitasi berlebihan memusnahkan hutan pada Level " + levelSaatIni + ".";
                 } else if (danaKas <= 0) {
                     gameSelesai = true;
-                    pesanAkhir = "GAME OVER! Kas daerah bangkrut.";
+                    pesanAkhir = "GAME OVER: KEBANGKRUTAN DAERAH!\nKas daerah habis total pada Level " + levelSaatIni + " sehingga penjagaan hutan berhenti.";
                 } else if (tahunBerjalan >= maxTahun) {
                     gameSelesai = true;
                     menang = true;
-                    pesanAkhir = "VICTORY! Anda bertahan hingga tahun ke-12.";
+                    pesanAkhir = "VICTORY: PENYELAMAT BIOSFER SDG 15!\nSelamat " + namaManajer + "! Anda menaklukkan semua 4 Level selama 12 tahun.";
+                }
+
+                if (gameSelesai) {
+                    double totalSkor = 0.0;
+                    for (int i = 0; i < tahunBerjalan; i++) {
+                        double skorTahunIni = (riwayatAlam[i] * 0.65) + (riwayatDana[i] * 0.35); // bobot 65% alam + 35% dana
+                        totalSkor = totalSkor + skorTahunIni;
+                    }
+
+                    double skorAkhir = Math.round((totalSkor / maxTahun) * 100.0) / 100.0; // rata-rata terhadap 12 tahun agar yang kalah awal tidak mendapat skor tinggi
+                    String predikat = "";
+
+                    if (!menang) {
+                        predikat = "GRADE D (Darurat Ekologi & Finansial)";
+                    } else if (skorAkhir >= 80) {
+                        predikat = "GRADE A (Pelopor Konservasi SDG 15)";
+                    } else if (skorAkhir >= 60) {
+                        predikat = "GRADE B (Manajer Rimba Seimbang)";
+                    } else {
+                        predikat = "GRADE C (Eksploitasi Berisiko Tinggi)";
+                    }
+
+                    int indeksFakta = (int) (Math.random() * faktaSDG15.length); //random fakta sdg
+                    String faktaAcak = faktaSDG15[indeksFakta];
+
+                    System.out.println("\n===================================================================");
+                    System.out.println(pesanAkhir);
+                    System.out.println("===================================================================");
+                    System.out.println("LAPORAN KINERJA MANAJER : " + namaManajer.toUpperCase());
+                    System.out.println("Level Tertinggi         : Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
+                    System.out.println("Lama Menjabat           : " + tahunBerjalan + " dari " + maxTahun + " Tahun");
+                    System.out.println("Indeks Keberlanjutan    : " + skorAkhir + " / 100.0");
+                    System.out.println("Predikat Akhir          : " + predikat);
+                    System.out.println("Status Akhir            : " + (menang ? "BERHASIL" : "GAGAL"));
+
+                    System.out.println("\n--- Rekap Statistik Tahunan ---");
+                    for (int i = 0; i < tahunBerjalan; i++) {
+                        System.out.println("Tahun ke-" + (i + 1) + " -> Alam: " + riwayatAlam[i] + "% | Dana: " + riwayatDana[i] + " Koin");
+                    }
+
+                    System.out.println("\n-------------------------------------------------------------------");
+                    System.out.println(faktaAcak);
+                    System.out.println("===================================================================");
+                    // nanti week 4: tambahin prompt "mau main lagi (Y/N)?" stlh rapor selesai
+
                 } else {
                     int levelLama = levelSaatIni;
-                    tahunBerjalan++; // hrsnya masuk ke if A/B aja biar ga ke-skip klo typo, fix later
+                    tahunBerjalan++;
                     indexEvent++;
 
                     if (indexEvent >= judulEvent.length) {
-                        indexEvent = 0; // reset index klo udah mentok
+                        indexEvent = 0;
                     }
 
-                    // rumus naik lv tiap 3 thn -> kyknya agak kecepetan jd lv 2 pas thn ke-3? ntar cek lg rumusnya
-                    levelSaatIni = (tahunBerjalan / 3) + 1;
+                    // rumus naik lv tiap 3 thn
+                    levelSaatIni = ((tahunBerjalan - 1) / 3) + 1;
                     if (levelSaatIni > 4) {
-                        levelSaatIni = 4; // lock max lv 4
+                        levelSaatIni = 4;
+                    }
+
+                    // update timer per lv (week 3)
+                    if (levelSaatIni == 1) {
+                        batasDetikLevel = 15;
+                    } else if (levelSaatIni == 2) {
+                        batasDetikLevel = 12;
+                    } else if (levelSaatIni == 3) {
+                        batasDetikLevel = 10;
+                    } else {
+                        batasDetikLevel = 8;
                     }
 
                     if (levelSaatIni > levelLama) {
-                        System.out.println("\n*** NAIK LEVEL! Sekarang Anda di LEVEL " + levelSaatIni + ": " + namaWilayahLevel[levelSaatIni - 1] + " ***");
+                        System.out.println("\n*******************************************************************");
+                        System.out.println("  NAIK LEVEL! Anda sekarang berada di LEVEL " + levelSaatIni + ": " + namaWilayahLevel[levelSaatIni - 1].toUpperCase());
+                        System.out.println("  Tantangan Baru: Batas waktu berpikir menyempit menjadi " + batasDetikLevel + " detik!");
+                        System.out.println("*******************************************************************");
                     }
                 }
+
+            } else if (pilihan.equals("K")) {
+                System.out.println("\nPermainan dihentikan. Terima kasih sudah bermain!");
+                gameSelesai = true;
+
+            } else {
+                System.out.println("\n[!] Input tidak dikenali. Silakan ketik A, B, atau K.");
             }
-            
-        }
-    // GPT Astra: Added the calculation of the sustainability index and the final report output after the game loop.
-
-        double indeksKeberlanjutan = hitungIndeksKeberlanjutan(
-            riwayatAlam, riwayatDana, jumlahTahunTercatat, maxTahun
-        );
-        String predikat = tentukanPredikatGrade(indeksKeberlanjutan, menang);
-
-        System.out.println("\n===================================================================");
-        System.out.println(pesanAkhir);
-        System.out.println("===================================================================");
-        System.out.println("LAPORAN KINERJA MANAJER : " + namaManajer.toUpperCase());
-        System.out.println("Level Tertinggi         : Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
-        System.out.println("Lama Menjabat           : " + jumlahTahunTercatat + " dari " + maxTahun + " Tahun");
-        System.out.println("Indeks Keberlanjutan    : " + indeksKeberlanjutan + " / 100.0");
-        System.out.println("Predikat Akhir          : " + predikat);
-        System.out.println("Status Akhir            : " + (menang ? "BERHASIL" : (jumlahTahunTercatat < tahunBerjalan ? "DIHENTIKAN" : "GAGAL")));
-        System.out.println("\n--- Rekap Statistik Tahunan ---");
-        for (int i = 0; i < jumlahTahunTercatat; i++) {
-            System.out.println("Tahun ke-" + (i + 1) + " -> Alam: " + riwayatAlam[i] + "% | Dana: " + riwayatDana[i] + " Koin");
         }
 
-        scanner.close();
-    }
-
-    private static double hitungIndeksKeberlanjutan(
-        int[] riwayatAlam, int[] riwayatDana, int jumlahTahunTercatat, int maxTahun
-    ) {
-        double totalSkor = 0.0;
-        for (int i = 0; i < jumlahTahunTercatat; i++) {
-            totalSkor += (riwayatAlam[i] * 0.65) + (riwayatDana[i] * 0.35);
+        try {
+            inputReader.close();
+        } catch (Exception e) {
         }
-        return Math.round((totalSkor / maxTahun) * 100.0) / 100.0;
-    }
-
-    private static String tentukanPredikatGrade(double indeksKeberlanjutan, boolean menang) {
-        if (!menang) {
-            return "GRADE D (Darurat Ekologi & Finansial)";
-        } else if (indeksKeberlanjutan >= 80) {
-            return "GRADE A (Pelopor Konservasi SDG 15)";
-        } else if (indeksKeberlanjutan >= 60) {
-            return "GRADE B (Manajer Rimba Seimbang)";
-        }
-        return "GRADE C (Eksploitasi Berisiko Tinggi)";
     }
 }
