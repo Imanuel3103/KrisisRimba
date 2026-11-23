@@ -255,7 +255,7 @@ public class KrisisRimbaCLIWeek3 {
                         gameSelesai = true;
                         break;
                     }
-                    pilihan = barisPilihan.toUpperCase(); // nanti week 4: tambahin .trim() biar aman klo kepencet spasi
+                    pilihan = barisPilihan.toUpperCase();
                 }
             } catch (Exception e) {
                 pilihan = "";
