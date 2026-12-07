@@ -1,34 +1,32 @@
-import java.io.BufferedReader; // baca input keyboard + cek ready() biar timer ga keblokir
-import java.io.InputStreamReader; // sambungin System.in (byte) ke BufferedReader (char)
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
-public class KrisisRimbaCLI { // class utama versi CLI
+public class KrisisRimbaCLI {
 
     public static void main(String[] args) {
 
-        BufferedReader inputReader = new BufferedReader(new InputStreamReader(System.in)); // reader keyboard buat nama, pilihan, sm replay
+        BufferedReader inputReader = new BufferedReader(new InputStreamReader(System.in));
 
-        // 1. vars dasar (cuma primitif & String)
-        int maxTahun = 12; // batas main 12 thn (win condition)
-        int nilaiAlam = 100; // skor hutan 0-100 (0 = kalah)
-        int danaKas = 50; // modal awal kas daerah 0-100 (0 = bangkrut)
-        int tahunBerjalan = 1; // counter thn skrg
-        int levelSaatIni = 1; // lv skrg (1-4, naik tiap 3 thn)
-        int batasDetikLevel = 15; // timer per lv (makin tinggi lv makin sempit)
-        String namaManajer = "Rimbawan"; // default name klo user langsung enter
-        boolean gameSelesai = false; // flag buat stop main game loop
+        int maxTahun = 12;
+        int nilaiAlam = 100;
+        int danaKas = 50;
+        int tahunBerjalan = 1;
+        int levelSaatIni = 1;
+        int batasDetikLevel = 15;
+        String namaManajer = "Rimbawan";
+        boolean gameSelesai = false;
 
-        // 2. array 1D paralel (pengganti array 2D & OOP)
-        int[] riwayatAlam = new int[maxTahun]; // nyatet nilaiAlam tiap thn buat rekap akhir
-        int[] riwayatDana = new int[maxTahun]; // nyatet danaKas tiap thn buat rekap akhir
+        int[] riwayatAlam = new int[maxTahun];
+        int[] riwayatDana = new int[maxTahun];
 
-        String[] namaWilayahLevel = { // nama wilayah per lv
+        String[] namaWilayahLevel = {
             "Hutan Lindung Desa",
             "Taman Nasional Provinsi",
             "Cagar Biosfer Nasional",
             "Paru-Paru Dunia (Global)"
         };
 
-        String[] judulEvent = { // 12 judul kasus dilema ekologi vs ekonomi
+        String[] judulEvent = {
             "Tawaran Konsesi Kelapa Sawit",
             "Pembalakan Liar (Illegal Logging)",
             "Kebakaran Lahan Gambut Kemarau",
@@ -43,7 +41,7 @@ public class KrisisRimbaCLI { // class utama versi CLI
             "Eksplorasi Tanaman Obat Langka"
         };
 
-        String[] deskripsiEvent = { // konteks cerita masing2 kasus
+        String[] deskripsiEvent = {
             "Korporasi menawarkan dana segar untuk membuka 200 hektar hutan menjadi perkebunan sawit.",
             "Sindikat penebang kayu ilegal terdeteksi di sektor utara. Patroli butuh anggaran besar.",
             "Titik api muncul akibat kemarau panjang. Pemadaman helikopter memakan biaya tinggi.",
@@ -58,7 +56,7 @@ public class KrisisRimbaCLI { // class utama versi CLI
             "Perusahaan farmasi asing ingin memanen tanaman langka hutan secara masif tanpa budidaya."
         };
 
-        String[] teksPilihanA = { // opsi A (pro ekonomi)
+        String[] teksPilihanA = {
             "Terima Konsesi Sawit",
             "Biarkan demi Hemat Anggaran",
             "Sekat Kanal Sederhana",
@@ -73,10 +71,10 @@ public class KrisisRimbaCLI { // class utama versi CLI
             "Jual Hak Panen Eksklusif"
         };
 
-        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 }; // efek ke dana klo pilih A
-        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 }; // efek ke alam klo pilih A
+        int[] dampakDanaA = { 28, 12, -5, 32, 35, 18, 15, 24, 28, 15, 36, 26 };
+        int[] dampakAlamA = { -22, -18, -18, -25, -28, -14, -22, -18, -22, -10, -30, -20 };
 
-        String[] teksPilihanB = { // opsi B (pro alam/konservasi)
+        String[] teksPilihanB = {
             "Tolak & Perketat Patroli",
             "Kirim Pasukan Polisi Hutan",
             "Kerahkan Helikopter Pemadam",
@@ -91,17 +89,16 @@ public class KrisisRimbaCLI { // class utama versi CLI
             "Bentuk Lab Konservasi Lokal"
         };
 
-        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 }; // efek ke dana klo pilih B
-        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 }; // efek ke alam klo pilih B
+        int[] dampakDanaB = { -10, -14, -22, -18, -15, -10, -18, -10, -14, -14, -20, -16 };
+        int[] dampakAlamB = { 6, 10, 6, 6, 10, 14, 14, 6, 14, 18, 8, 12 };
 
-        String[] faktaSDG15 = { // fakta edukasi SDG 15 buat rapor akhir
+        String[] faktaSDG15 = {
             "Fakta SDG 15: Dunia kehilangan sekitar 10 juta hektar hutan setiap tahun akibat ekspansi lahan.",
             "Fakta SDG 15: Hutan menampung lebih dari 80% spesies amfibi dan 68% mamalia darat di dunia.",
             "Fakta SDG 15: Sekitar 1,6 miliar manusia bergantung langsung pada hutan untuk penghidupan.",
             "Fakta SDG 15: Degradasi lahan berdampak buruk bagi 3,2 miliar penduduk bumi."
         };
 
-        // 3. intro screen + input nama
         System.out.println("===================================================================");
         System.out.println("       KRISIS RIMBA - SIMULASI EKOLOGI VS EKONOMI (SDG 15)         ");
         System.out.println("===================================================================");
@@ -117,46 +114,40 @@ public class KrisisRimbaCLI { // class utama versi CLI
                 inputNama = barisNama.trim();
             }
         } catch (Exception e) {
-            inputNama = ""; // fallback kosong klo I/O error
+            inputNama = "";
         }
 
-        if (!inputNama.isEmpty()) { // format nama jd Title Case (misal "bUDI" -> "Budi")
-            String hurufPertama = inputNama.substring(0, 1).toUpperCase();
-            String sisaHuruf = inputNama.substring(1).toLowerCase();
-            namaManajer = hurufPertama + sisaHuruf;
+        if (!inputNama.isEmpty()) {
+            namaManajer = inputNama.toUpperCase();
         }
 
-        // 4. replay loop (ulang dr awal klo user mau main lg)
         boolean mainLagi = true;
 
         while (mainLagi) {
 
-            // reset state awal tiap new game
             nilaiAlam = 100;
             danaKas = 50;
             tahunBerjalan = 1;
             levelSaatIni = 1;
             batasDetikLevel = 15;
             gameSelesai = false;
-            boolean keluarManual = false; // true klo user pilih [K], jd gausah ditanya main lg
-            boolean akhirStream = false; // guard EOF biar ga infinite loop
-            boolean easterEggDipakai = false; // batas easter egg "SDG15" cuma 1x per sesi
+            boolean keluarManual = false;
+            boolean akhirStream = false;
+            boolean easterEggDipakai = false;
 
-            // secret name easter egg (CLI only)
             if (namaManajer.equalsIgnoreCase("Lorax")) {
-                danaKas = 65; // bonus modal +15 koin
+                danaKas = 65;
                 System.out.println("\n[EASTER EGG] \"I speak for the trees!\" - Roh Penjaga Rimba memberkati misi Anda (+15 Koin awal)!");
             } else if (namaManajer.equalsIgnoreCase("Alex") || namaManajer.equalsIgnoreCase("Imanuel") || namaManajer.equalsIgnoreCase("Immanuel")) {
-                danaKas = 60; // bonus dev +10 koin
+                danaKas = 60;
                 System.out.println("\n[EASTER EGG] Halo Sang Arsitek Rimba (" + namaManajer + ")! Dana hibah developer +10 Koin diberikan.");
             }
 
-            for (int i = 0; i < maxTahun; i++) { // bersihin riwayat sesi sblmnya
+            for (int i = 0; i < maxTahun; i++) {
                 riwayatAlam[i] = 0;
                 riwayatDana[i] = 0;
             }
 
-            // shuffle semua array kasus secara paralel (Fisher-Yates) biar urutannya fresh tiap main
             for (int i = judulEvent.length - 1; i > 0; i--) {
                 int j = (int) (Math.random() * (i + 1));
 
@@ -193,12 +184,10 @@ public class KrisisRimbaCLI { // class utama versi CLI
                 dampakAlamB[j] = tempInt;
             }
 
-            // 5. main game loop (turn-based per thn)
             int indexEvent = 0;
 
         while (tahunBerjalan <= maxTahun && !gameSelesai) {
 
-            // ASCII bar alam (tiap 10% = 1 '#')
             int jumlahBlokAlam = nilaiAlam / 10;
             String barAlam = "[";
             for (int i = 0; i < 10; i++) {
@@ -210,7 +199,6 @@ public class KrisisRimbaCLI { // class utama versi CLI
             }
             barAlam = barAlam + "]";
 
-            // ASCII bar dana (tiap 10 koin = 1 '#')
             int jumlahBlokDana = danaKas / 10;
             String barDana = "[";
             for (int i = 0; i < 10; i++) {
@@ -222,7 +210,6 @@ public class KrisisRimbaCLI { // class utama versi CLI
             }
             barDana = barDana + "]";
 
-            // print dashboard status
             System.out.println("\n===================================================================");
             System.out.println("Manajer : " + namaManajer + " | Level " + levelSaatIni + " (" + namaWilayahLevel[levelSaatIni - 1] + ")");
             System.out.println("Tahun   : " + tahunBerjalan + " dari " + maxTahun + " | Batas Waktu: " + batasDetikLevel + " detik");
@@ -230,7 +217,6 @@ public class KrisisRimbaCLI { // class utama versi CLI
             System.out.println("Anggaran Daerah (Dana) : " + barDana + " " + danaKas + " Koin");
             System.out.println("===================================================================");
 
-            // print kasus thn ini
             System.out.println("\n-------------------------------------------------------------------");
             System.out.println("[LEVEL " + levelSaatIni + "] TAHUN KE-" + tahunBerjalan + " | KASUS: " + judulEvent[indexEvent].toUpperCase());
             System.out.println("-------------------------------------------------------------------");
@@ -240,13 +226,12 @@ public class KrisisRimbaCLI { // class utama versi CLI
             System.out.println("[B] " + teksPilihanB[indexEvent] + " (Dana: " + dampakDanaB[indexEvent] + " | Alam: " + dampakAlamB[indexEvent] + ")");
             System.out.println("[K] Keluar dari Permainan");
 
-            // live countdown timer di CLI
             System.out.println("\n[TIMER] Batas waktu memutuskan pada Level " + levelSaatIni + ": " + batasDetikLevel + " detik!");
 
             String pilihan = "";
-            boolean waktuHabis = false; // penanda klo timeout tanpa input
-            double waktuMulai = System.currentTimeMillis(); // start timestamp (ms)
-            int sisaDetikSebelumnya = -1; // biar print cuma pas angkanya berubah
+            boolean waktuHabis = false;
+            double waktuMulai = System.currentTimeMillis();
+            int sisaDetikSebelumnya = -1;
 
             try {
                 while (true) {
@@ -254,11 +239,11 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     int detikBerjalan = (int) ((waktuSekarang - waktuMulai) / 1000.0);
                     int sisaDetik = batasDetikLevel - detikBerjalan;
                     if (sisaDetik < 0) {
-                        sisaDetik = 0; // lock min 0
+                        sisaDetik = 0;
                     }
 
                     if (sisaDetik != sisaDetikSebelumnya) {
-                        int jumlahBlokWaktu = (int) Math.ceil((sisaDetik * 10.0) / batasDetikLevel); // bar waktu skala 0-10
+                        int jumlahBlokWaktu = (int) Math.ceil((sisaDetik * 10.0) / batasDetikLevel);
                         String barWaktu = "[";
                         for (int i = 0; i < 10; i++) {
                             if (i < jumlahBlokWaktu) {
@@ -270,30 +255,30 @@ public class KrisisRimbaCLI { // class utama versi CLI
                         barWaktu = barWaktu + "]";
 
                         if (sisaDetik > 0) {
-                            String teksDetik = (sisaDetik < 10) ? ("0" + sisaDetik) : ("" + sisaDetik); // pad 2 digit biar panjang baris konstan
-                            System.out.print("\r[TIMER] Sisa Waktu: " + teksDetik + " detik " + barWaktu + " | Pilihan (A/B/K): "); // timpa baris pake \r
+                            String teksDetik = (sisaDetik < 10) ? ("0" + sisaDetik) : ("" + sisaDetik);
+                            System.out.print("\r[TIMER] Sisa Waktu: " + teksDetik + " detik " + barWaktu + " | Pilihan (A/B/K): ");
                         } else {
-                            System.out.println("\r[TIMER] WAKTU HABIS! (-5)    " + barWaktu + " | Waktu berakhir!     "); // panjang disamain biar sisa teks ga nyangkut
+                            System.out.println("\r[TIMER] WAKTU HABIS! (-5)    " + barWaktu + " | Waktu berakhir!     ");
                         }
-                        System.out.flush(); // paksa output langsung muncul di terminal
+                        System.out.flush();
                         sisaDetikSebelumnya = sisaDetik;
                     }
 
-                    if (inputReader.ready()) { // cek klo user udh pencet Enter
+                    if (inputReader.ready()) {
                         break;
                     }
 
-                    if (sisaDetik <= 0) { // auto-timeout klo waktu abis biar langsung kena penalty tanpa nunggu Enter
+                    if (sisaDetik <= 0) {
                         waktuHabis = true;
                         break;
                     }
 
-                    Thread.sleep(100); // jeda 0.1 dtk biar CPU ga spike tp tetep responsif
+                    Thread.sleep(100);
                 }
 
-                if (!waktuHabis) { // cuma baca input klo blm timeout
+                if (!waktuHabis) {
                     String barisPilihan = inputReader.readLine();
-                    if (barisPilihan == null) { // handle EOF
+                    if (barisPilihan == null) {
                         akhirStream = true;
                         gameSelesai = true;
                         break;
@@ -306,10 +291,9 @@ public class KrisisRimbaCLI { // class utama versi CLI
 
             double waktuSelesai = System.currentTimeMillis();
 
-            double durasiBerpikir = (waktuSelesai - waktuMulai) / 1000.0; // ms -> detik
-            double durasiTampil = Math.round(durasiBerpikir * 10.0) / 10.0; // bulatin 1 angka blkng koma
+            double durasiBerpikir = (waktuSelesai - waktuMulai) / 1000.0;
+            double durasiTampil = Math.round(durasiBerpikir * 10.0) / 10.0;
 
-            // proses keputusan atau auto-timeout
             if (waktuHabis || pilihan.equals("A") || pilihan.equals("B")) {
                 if (waktuHabis) {
                     System.out.println("\n[!] WAKTU HABIS! Anda tidak mengambil keputusan dalam " + batasDetikLevel + " detik.");
@@ -322,7 +306,7 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     int penaltiDana = 0;
                     int penaltiAlam = 0;
 
-                    if (durasiBerpikir >= batasDetikLevel) { // penalty klo jawab pas/lewat batas waktu
+                    if (durasiBerpikir >= batasDetikLevel) {
                         penaltiDana = -5;
                         penaltiAlam = -5;
                         System.out.println("[!] WAKTU HABIS! Keterlambatan birokrasi membuat Alam -5 dan Dana -5.");
@@ -339,7 +323,6 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     }
                 }
 
-                // clamp alam & dana di range 0-100
                 if (danaKas < 0) {
                     danaKas = 0;
                 }
@@ -353,12 +336,10 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     nilaiAlam = 100;
                 }
 
-                // simpen histori thn ini (index mulai dr 0)
                 int indeksTahun = tahunBerjalan - 1;
                 riwayatAlam[indeksTahun] = nilaiAlam;
                 riwayatDana[indeksTahun] = danaKas;
 
-                // cek win / lose (hrs cek kalah dulu sblm menang thn 12!)
                 boolean menang = false;
                 String pesanAkhir = "";
 
@@ -374,28 +355,27 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     pesanAkhir = "VICTORY: PENYELAMAT BIOSFER SDG 15!\nSelamat " + namaManajer + "! Anda menaklukkan semua 4 Level selama 12 tahun.";
                 }
 
-                // laporan akhir klo game udh tamat/kalah
                 if (gameSelesai) {
                     double totalSkor = 0.0;
                     for (int i = 0; i < tahunBerjalan; i++) {
-                        double skorTahunIni = (riwayatAlam[i] * 0.65) + (riwayatDana[i] * 0.35); // bobot 65% alam + 35% dana
+                        double skorTahunIni = (riwayatAlam[i] * 0.65) + (riwayatDana[i] * 0.35);
                         totalSkor = totalSkor + skorTahunIni;
                     }
 
-                    double skorAkhir = Math.round((totalSkor / maxTahun) * 100.0) / 100.0; // rata-rata thdp 12 thn biar yg kalah awal ga dpt skor tinggi semu
+                    double skorAkhir = Math.round((totalSkor / maxTahun) * 100.0) / 100.0;
                     String predikat = "";
 
-                    if (!menang) { // klo kalah (GAGAL) otomatis Grade D biar sinkron sm status akhir
+                    if (!menang) {
                         predikat = "GRADE D (Darurat Ekologi & Finansial)";
                     } else if (skorAkhir >= 80) {
                         predikat = "GRADE A (Pelopor Konservasi SDG 15)";
                     } else if (skorAkhir >= 60) {
                         predikat = "GRADE B (Manajer Rimba Seimbang)";
-                    } else { // klo menang tipis (<60) kasih Grade C biar ga dpt Grade D pdhl BERHASIL
+                    } else {
                         predikat = "GRADE C (Eksploitasi Berisiko Tinggi)";
                     }
 
-                    int indeksFakta = (int) (Math.random() * faktaSDG15.length); // random 1 fakta SDG 15
+                    int indeksFakta = (int) (Math.random() * faktaSDG15.length);
                     String faktaAcak = faktaSDG15[indeksFakta];
 
                     System.out.println("\n===================================================================");
@@ -423,16 +403,14 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     indexEvent++;
 
                     if (indexEvent >= judulEvent.length) {
-                        indexEvent = 0; // wrap around klo abis
+                        indexEvent = 0;
                     }
 
-                    // naik lv tiap 3 thn (Thn 1-3: Lv1, 4-6: Lv2, 7-9: Lv3, 10-12: Lv4)
                     levelSaatIni = ((tahunBerjalan - 1) / 3) + 1;
                     if (levelSaatIni > 4) {
-                        levelSaatIni = 4; // cap max lv 4
+                        levelSaatIni = 4;
                     }
 
-                    // atur timer per lv (makin tinggi makin singkat)
                     if (levelSaatIni == 1) {
                         batasDetikLevel = 15;
                     } else if (levelSaatIni == 2) {
@@ -443,7 +421,7 @@ public class KrisisRimbaCLI { // class utama versi CLI
                         batasDetikLevel = 8;
                     }
 
-                    if (levelSaatIni > levelLama) { // notif pas transisi naik lv aja
+                    if (levelSaatIni > levelLama) {
                         System.out.println("\n*******************************************************************");
                         System.out.println("  NAIK LEVEL! Anda sekarang berada di LEVEL " + levelSaatIni + ": " + namaWilayahLevel[levelSaatIni - 1].toUpperCase());
                         System.out.println("  Tantangan Baru: Batas waktu berpikir menyempit menjadi " + batasDetikLevel + " detik!");
@@ -451,10 +429,10 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     }
                 }
 
-            } else if (pilihan.equals("SDG15")) { // secret command easter egg (1x per game)
+            } else if (pilihan.equals("SDG15")) {
                 if (!easterEggDipakai) {
                     easterEggDipakai = true;
-                    nilaiAlam = nilaiAlam + 15; // bonus reboisasi +15% alam & +10 koin
+                    nilaiAlam = nilaiAlam + 15;
                     danaKas = danaKas + 10;
                     if (nilaiAlam > 100) {
                         nilaiAlam = 100;
@@ -476,17 +454,16 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     System.out.println("\n[EASTER EGG] Kekuatan rahasia SDG 15 hanya bisa dipanggil sekali per kampanye!");
                 }
 
-            } else if (pilihan.equals("K")) { // keluar manual
+            } else if (pilihan.equals("K")) {
                 System.out.println("\nPermainan dihentikan. Terima kasih sudah bermain!");
                 keluarManual = true;
                 gameSelesai = true;
 
-            } else { // typo -> ulangi thn yg sama
+            } else {
                 System.out.println("\n[!] Input tidak dikenali. Silakan ketik A, B, atau K.");
             }
         }
 
-            // tanya main lg klo selesai alami (bukan pencet K / EOF)
             if (keluarManual || akhirStream) {
                 mainLagi = false;
             } else {
@@ -496,7 +473,7 @@ public class KrisisRimbaCLI { // class utama versi CLI
                     String jawabanUlang = "";
                     try {
                         String barisUlang = inputReader.readLine();
-                        if (barisUlang == null) { // guard EOF
+                        if (barisUlang == null) {
                             mainLagi = false;
                             break;
                         }
@@ -521,9 +498,8 @@ public class KrisisRimbaCLI { // class utama versi CLI
         }
 
         try {
-            inputReader.close(); // tutup stream input
+            inputReader.close();
         } catch (Exception e) {
-            // abaikan aja klo gagal close pas udh mau exit
         }
     }
 }
