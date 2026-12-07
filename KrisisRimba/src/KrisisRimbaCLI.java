@@ -138,7 +138,7 @@ public class KrisisRimbaCLI {
             if (namaManajer.equalsIgnoreCase("Lorax")) {
                 danaKas = 65;
                 System.out.println("\n[EASTER EGG] \"I speak for the trees!\" - Roh Penjaga Rimba memberkati misi Anda (+15 Koin awal)!");
-            } else if (namaManajer.equalsIgnoreCase("Alex") || namaManajer.equalsIgnoreCase("Imanuel") || namaManajer.equalsIgnoreCase("Immanuel")) {
+            } else if (namaManajer.equalsIgnoreCase("Alex") || namaManajer.equalsIgnoreCase("Imanuel")) {
                 danaKas = 60;
                 System.out.println("\n[EASTER EGG] Halo Sang Arsitek Rimba (" + namaManajer + ")! Dana hibah developer +10 Koin diberikan.");
             }
